@@ -217,9 +217,9 @@ html body #reader .reader-layout>#readerHeader,html body #reader .reader-layout>
 
 /* Keep the mobile workspace tabs reachable from the left edge and dock actions to the corner. */
 @media(max-width:700px){
-  html body #reader #workspaceTabs{box-sizing:border-box!important;width:100%!important;max-width:100%!important;justify-content:flex-start!important;align-content:flex-start!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;padding-left:12px!important;padding-right:12px!important;gap:6px!important}
+  html body #reader #workspaceTabs{box-sizing:border-box!important;align-self:flex-start!important;width:max-content!important;max-width:calc(100vw - 24px)!important;margin-left:12px!important;justify-content:flex-start!important;align-content:flex-start!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;padding-left:9px!important;padding-right:9px!important;gap:6px!important}
   html body #reader #workspaceTabs>button{min-height:38px!important;padding:7px 10px!important;font-size:.82rem!important}
-  html body #reader.is-scrolled #workspaceTabs{left:12px!important;right:12px!important;width:auto!important;max-width:none!important;transform:none!important;justify-content:flex-start!important;flex-wrap:wrap!important;overflow:visible!important}
+  html body #reader.is-scrolled #workspaceTabs{left:12px!important;right:auto!important;width:max-content!important;max-width:calc(100vw - 24px)!important;margin-left:0!important;transform:none!important;justify-content:flex-start!important;flex-wrap:wrap!important;overflow:visible!important}
   html body #reader .reader-actions{top:max(12px,env(safe-area-inset-top))!important;right:max(12px,env(safe-area-inset-right))!important;left:auto!important;inset-inline-start:auto!important;inset-inline-end:max(12px,env(safe-area-inset-right))!important}
 }
 html body #reader .reader-layout>#workspaceTabs{z-index:1!important}
@@ -229,6 +229,6 @@ html body #reader .reader-layout.is-editor-page .reader-content{background:trans
 /* Let the sharp cover move with the scrolling header, while the blurred cover stays fixed. */
 html body #reader.reader::after{display:none!important;content:none!important}
 html body #reader .reader-layout{isolation:isolate!important}
-html body #reader .reader-layout::before{display:block!important;content:""!important;position:absolute!important;z-index:0!important;top:0!important;left:0!important;right:0!important;height:min(488px,100dvh)!important;min-height:0!important;pointer-events:none!important;background-image:var(--reader-cover,none)!important;background-position:center 42%!important;background-size:cover!important;background-repeat:no-repeat!important;mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.84) 74%,rgba(0,0,0,.52) 88%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.84) 74%,rgba(0,0,0,.52) 88%,transparent 100%)!important}
+html body #reader .reader-layout::before{display:block!important;content:""!important;position:absolute!important;z-index:0!important;top:0!important;left:0!important;right:0!important;height:min(586px,100dvh)!important;min-height:0!important;pointer-events:none!important;background-image:var(--reader-cover,none)!important;background-position:center 42%!important;background-size:cover!important;background-repeat:no-repeat!important;mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.84) 74%,rgba(0,0,0,.52) 88%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.84) 74%,rgba(0,0,0,.52) 88%,transparent 100%)!important}
 html body #reader .reader-layout>#readerHeader,html body #reader .reader-layout>#workspace,html body #reader .reader-layout>#story{position:relative!important;z-index:1!important}
 
