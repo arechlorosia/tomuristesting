@@ -39,3 +39,11 @@ html.opening-story body{visibility:hidden}
 .star--17{--n:17}
 .star--18{--n:18}
 .star--19{--n:19}
+@media(max-width:760px){.deck .window{transition-duration:.18s}.star-orbit{animation-duration:36s}}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+@media(max-width:760px){html body #reader .reader-header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html body #reader.reader:before{display:none!important;filter:none!important;transform:none!important}}
+/* Prevent accidental text selection on touch controls while preserving editable text. */
+button,a,[role="button"],input[type="button"],input[type="submit"]{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+p,article,.content,.reader-content,[contenteditable="true"],input,textarea{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none}

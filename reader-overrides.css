@@ -215,6 +215,25 @@ html body #reader .reader-layout::after{display:none!important}
 html body #reader .reader-layout{z-index:2!important}
 html body #reader .reader-layout>#readerHeader,html body #reader .reader-layout>#workspace,html body #reader .reader-layout>#story{position:relative!important;z-index:1!important}
 
+/* Keep every chapter control inside narrow mobile viewports. */
+@media(max-width:700px){
+  html body #reader .reader-layout.is-editor-page .reader-toolbar{left:50%!important;right:auto!important;bottom:max(8px,env(safe-area-inset-bottom))!important;width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;height:auto!important;box-sizing:border-box!important;display:flex!important;flex-flow:row wrap!important;justify-content:center!important;align-items:center!important;gap:4px!important;padding:4px!important;transform:translateX(-50%)!important;overflow:visible!important}
+  html body #reader .reader-layout.is-editor-page .reader-toolbar>.tool-group,html body #reader .reader-layout.is-editor-page .reader-toolbar>.picture-round{flex:0 0 auto!important;min-width:0!important}
+}
+
+/* Keep every chapter toolbar group inside narrow Android viewports. */
+@media(max-width:700px){
+  html body #reader .reader-toolbar{left:50%!important;right:auto!important;bottom:max(8px,env(safe-area-inset-bottom))!important;width:calc(100vw - 12px)!important;max-width:calc(100vw - 12px)!important;box-sizing:border-box!important;transform:translateX(-50%)!important;transform-origin:center bottom!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-content:center!important;gap:5px!important;white-space:normal!important;padding:4px!important;overflow:visible!important}
+  html body #reader .reader-toolbar>.tool-group{flex:0 0 auto!important;max-width:100%!important;padding:2px 5px!important;gap:2px!important}
+}
+
+/* Static edge vignette: darken only the top and bottom of the viewport. */
+html body #reader.reader::after{display:block!important;content:""!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(to bottom,rgba(0,0,0,.44) 0%,rgba(0,0,0,.18) 8%,transparent 21%,transparent 79%,rgba(0,0,0,.18) 92%,rgba(0,0,0,.42) 100%)!important;mask:none!important;-webkit-mask:none!important}
+
+/* Chapter formatting controls belong only to the chapter notepad. */
+html body #reader .reader-layout:not(.is-editor-page) .reader-toolbar{display:none!important}
+html body #reader .reader-layout.is-editor-page .reader-toolbar{display:flex!important}
+
 /* Keep the mobile workspace tabs reachable from the left edge and dock actions to the corner. */
 @media(max-width:700px){
   html body #reader #workspaceTabs{box-sizing:border-box!important;align-self:flex-start!important;width:max-content!important;max-width:calc(100vw - 24px)!important;margin-left:12px!important;justify-content:flex-start!important;align-content:flex-start!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;padding-left:9px!important;padding-right:9px!important;gap:6px!important}
@@ -227,7 +246,7 @@ html body #reader .reader-layout.is-editor-page .reader-content::before{display:
 html body #reader .reader-layout.is-editor-page .reader-content{background:transparent!important}
 
 /* Let the sharp cover move with the scrolling header, while the blurred cover stays fixed. */
-html body #reader.reader::after{display:none!important;content:none!important}
+html body #reader.reader::after{display:block!important;content:""!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(to bottom,rgba(0,0,0,.44) 0%,rgba(0,0,0,.18) 8%,transparent 21%,transparent 79%,rgba(0,0,0,.18) 92%,rgba(0,0,0,.42) 100%)!important;mask:none!important;-webkit-mask:none!important}
 html body #reader .reader-layout{isolation:isolate!important}
 html body #reader .reader-layout::before{display:block!important;content:""!important;position:absolute!important;z-index:0!important;top:0!important;left:0!important;right:0!important;height:min(586px,100dvh)!important;min-height:0!important;pointer-events:none!important;background-image:var(--reader-cover,none)!important;background-position:center 42%!important;background-size:cover!important;background-repeat:no-repeat!important;mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.84) 74%,rgba(0,0,0,.52) 88%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.84) 74%,rgba(0,0,0,.52) 88%,transparent 100%)!important}
 html body #reader .reader-layout>#readerHeader,html body #reader .reader-layout>#workspace,html body #reader .reader-layout>#story{position:relative!important;z-index:1!important}
